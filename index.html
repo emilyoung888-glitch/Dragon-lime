@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Dust Whisperers of Kepler 186F by Emil Young</title>
+<meta name="description" content="The Dust Whisperers of Kepler 186F, a book by Emil Young, plus 3D art and animation made in Blender.">
+<meta property="og:title" content="The Dust Whisperers of Kepler 186F">
+<meta property="og:description" content="A book by Emil Young, available on Amazon. 3D art and animation made in Blender.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..700&display=swap" rel="stylesheet">
+
+<!--
+  Put your pictures in a folder called "images" next to this file:
+    images/cover.jpg  (book cover),  images/art-01.jpg ... art-06.jpg  (artwork)
+  Optional: models/scene.glb (3D model from Blender) and videos/underwater.mp4 (animation).
+-->
+
+<style>
+  :root {
+    --void: #160f24;
+    --plum: #2a1a3c;
+    --dusk: #6d3f5b;
+    --rose: #b5686a;
+    --sand: #e8d3b9;
+    --ink: #2a1a33;
+    --ember: #f0a24a;
+    --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+    --text: "Literata", Georgia, "Times New Roman", serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  body {
+    margin: 0;
+    background: var(--void);
+    color: var(--sand);
+    font-family: var(--text);
+    font-size: 1.125rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  img, video { max-width: 100%; display: block; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--ember); outline-offset: 3px; }
+  .skip { position: absolute; left: -999px; top: 0.5rem; background: var(--ember); color: var(--ink); padding: 0.5rem 1rem; z-index: 100; }
+  .skip:focus { left: 0.5rem; }
+  .wrap { width: min(1180px, 100% - 3rem); margin-inline: auto; }
+  h1, h2, h3 { font-family: var(--display); line-height: 1.02; letter-spacing: -0.025em; margin: 0; }
+  h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 700; }
+
+  /* ---------- header ---------- */
+  header.site {
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    background: rgba(22, 15, 36, 0.72);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  }
+  header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 3.75rem; flex-wrap: wrap; }
+  .brand { font-family: var(--display); font-weight: 700; font-size: 1.15rem; text-decoration: none; letter-spacing: -0.01em; }
+  nav ul { display: flex; gap: 1.6rem; list-style: none; margin: 0; padding: 0; font-family: var(--display); font-size: 1rem; font-weight: 500; }
+  nav a { text-decoration: none; padding: 0.35rem 0; border-bottom: 2px solid transparent; }
+  nav a:hover { border-color: var(--ember); }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative; min-height: 100svh; overflow: hidden; isolation: isolate;
+    display: flex; align-items: center;
+    background: linear-gradient(180deg, #160f24 0%, #2a1a3c 42%, #6d3f5b 76%, #b5686a 100%);
+  }
+  .sun {
+    position: absolute; z-index: -3; right: 8%; bottom: 14%;
+    width: min(52vw, 560px); aspect-ratio: 1; border-radius: 50%;
+    background: radial-gradient(circle, #ffd9a3 0%, #f0a24a 30%, rgba(240, 162, 74, 0.35) 52%, rgba(240, 162, 74, 0) 72%);
+  }
+  #dust { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+  .dunes { position: absolute; left: 0; bottom: -1px; width: 100%; height: 34%; z-index: -2; }
+  .hero .wrap { padding: 7rem 0 16vh; }
+  .hero h1 {
+    font-size: clamp(2.8rem, 9.5vw, 8rem); font-weight: 800; letter-spacing: -0.04em; line-height: 0.92;
+    max-width: 11ch; text-wrap: balance;
+  }
+  .hero p.lede { max-width: 34ch; font-size: clamp(1.15rem, 2.2vw, 1.4rem); margin: 1.6rem 0 2.2rem; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem 1.8rem; }
+  .btn {
+    display: inline-block; font-family: var(--display); font-weight: 700; font-size: 1.1rem; text-decoration: none;
+    padding: 0.9rem 1.6rem; border-radius: 6px; background: var(--ember); color: var(--ink); border: 2px solid var(--ember);
+    transition: transform 0.15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.dark { background: var(--ink); color: var(--sand); border-color: var(--ink); }
+  .textlink { font-family: var(--display); font-weight: 600; font-size: 1.1rem; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+
+  /* ---------- the book ---------- */
+  .book { background: var(--sand); color: var(--ink); padding: 4rem 0 7rem; }
+  .book .grid { display: grid; grid-template-columns: minmax(240px, 360px) 1fr; gap: clamp(2rem, 6vw, 5.5rem); align-items: center; }
+  .cover {
+    position: relative; aspect-ratio: 2 / 3; border-radius: 4px 10px 10px 4px; overflow: hidden;
+    box-shadow: 10px 12px 0 rgba(42, 26, 51, 0.18), 0 2px 0 rgba(255, 255, 255, 0.3) inset;
+  }
+  .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; }
+  .cover-art {
+    position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 8% 9%;
+    background: linear-gradient(180deg, #160f24 0%, #2a1a3c 38%, #6d3f5b 66%, #b5686a 100%); color: var(--sand);
+  }
+  .cover-art::before {
+    content: ""; position: absolute; left: 50%; bottom: 20%; width: 70%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%;
+    background: radial-gradient(circle, #ffd9a3 0%, #f0a24a 32%, rgba(240, 162, 74, 0) 70%);
+  }
+  .cover-art::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 22%; background: #2a1a33;
+    clip-path: polygon(0 55%, 18% 30%, 38% 52%, 60% 22%, 82% 48%, 100% 28%, 100% 100%, 0 100%);
+  }
+  .cover-art .t, .cover-art .a { position: relative; z-index: 1; font-family: var(--display); }
+  .cover-art .t { font-size: clamp(1.5rem, 3.6vw, 2.3rem); font-weight: 800; letter-spacing: -0.03em; line-height: 0.98; }
+  .cover-art .a { font-size: 1rem; font-weight: 500; align-self: flex-start; }
+  .book h2 { margin-bottom: 1.4rem; max-width: 14ch; }
+  .book p { max-width: 58ch; margin: 0 0 1.1rem; }
+  .book .note { font-style: italic; opacity: 0.75; }
+  .book .actions { margin-top: 2rem; }
+
+  /* ---------- art ---------- */
+  .art { padding: 7rem 0 6rem; }
+  .art .intro { max-width: 46ch; margin: 1.2rem 0 3rem; }
+  .gallery { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.4rem; }
+  .gallery figure { margin: 0; grid-column: span 2; cursor: zoom-in; }
+  .gallery figure.wide { grid-column: span 4; }
+  .gallery figure.half { grid-column: span 3; }
+  .frame { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 4px; background: var(--plum); }
+  .gallery figure.wide .frame { aspect-ratio: 16 / 9; }
+  .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; }
+  .frame::before {
+    content: attr(data-file); position: absolute; inset: 0; display: grid; place-items: center; padding: 1rem; text-align: center;
+    font-family: var(--display); font-size: 0.95rem; color: rgba(232, 211, 185, 0.7);
+  }
+  .frame.p1 { background: linear-gradient(135deg, #2a1a3c, #6d3f5b); }
+  .frame.p2 { background: linear-gradient(135deg, #3b2a4a, #4f7c7d); }
+  .frame.p3 { background: linear-gradient(135deg, #6d3f5b, #f0a24a); }
+  .frame.p4 { background: linear-gradient(135deg, #160f24, #b5686a); }
+  .frame.p5 { background: linear-gradient(135deg, #4f7c7d, #2a1a3c); }
+  .frame.p6 { background: linear-gradient(135deg, #b5686a, #2a1a3c); }
+  .gallery figcaption { font-family: var(--display); font-weight: 500; font-size: 1rem; padding-top: 0.6rem; }
+  dialog.lightbox { border: 0; padding: 0; background: transparent; max-width: 94vw; max-height: 94vh; }
+  dialog.lightbox::backdrop { background: rgba(22, 15, 36, 0.92); }
+  dialog.lightbox img { max-width: 94vw; max-height: 90vh; margin: auto; border-radius: 4px; }
+  dialog.lightbox p { margin: 0.6rem 0 0; font-family: var(--display); text-align: center; }
+
+  /* ---------- interactive 3D + animation ---------- */
+  .media { padding: 2rem 0 6rem; }
+  .media[hidden] { display: none; }
+  .media .intro { margin: 1rem 0 2rem; max-width: 46ch; }
+  model-viewer, .media video { width: 100%; height: min(72vh, 640px); border-radius: 6px; background: var(--plum); --poster-color: transparent; }
+  .media video { object-fit: contain; background: #000; }
+
+  /* ---------- about + contact ---------- */
+  .about { background: #3a2540; padding: 6rem 0; }
+  .about .cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); }
+  .about p { max-width: 52ch; margin: 1.2rem 0 0; }
+  .about .mail { font-family: var(--display); font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 600; overflow-wrap: anywhere; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+  footer { padding: 2.2rem 0 3rem; font-family: var(--display); font-size: 0.95rem; opacity: 0.8; }
+
+  @media (max-width: 800px) {
+    .book .grid, .about .cols { grid-template-columns: 1fr; }
+    .cover { max-width: 300px; }
+    .gallery figure, .gallery figure.wide, .gallery figure.half { grid-column: span 6; }
+    nav ul { gap: 1.1rem; font-size: 0.95rem; }
+    header.site .wrap { padding: 0.5rem 0; }
+    .hero .wrap { padding-top: 9rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn { transition: none; }
+  }
+</style>
+</head>
+
+<body>
+<a class="skip" href="#book">Skip to the book</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top">Emil Young</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#book">The book</a></li>
+        <li><a href="#art">Art</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero" aria-label="The Dust Whisperers of Kepler 186F">
+    <div class="sun" aria-hidden="true"></div>
+    <canvas id="dust" aria-hidden="true"></canvas>
+    <svg class="dunes" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#8a5367" d="M0 150 C180 60 320 120 520 90 C760 52 900 150 1120 110 C1260 86 1360 100 1440 120 L1440 320 L0 320 Z"/>
+      <path fill="#b5686a" d="M0 210 C160 150 340 230 560 190 C780 150 960 230 1180 186 C1290 164 1380 176 1440 190 L1440 320 L0 320 Z"/>
+      <path fill="#e8d3b9" d="M0 264 C200 226 380 286 620 258 C860 230 1040 290 1240 262 C1330 250 1400 254 1440 262 L1440 320 L0 320 Z"/>
+    </svg>
+    <div class="wrap">
+      <h1>The Dust Whisperers of Kepler 186F</h1>
+      <p class="lede">A book by Emil Young, available on Amazon.</p>
+      <div class="actions">
+        <a class="btn" href="https://www.amazon.com/Dust-Whisperers-Kepler-186f-Emil-Young-ebook/dp/B0GD5QLJVV" target="_blank" rel="noopener">Buy on Amazon</a>
+        <a class="textlink" href="#art">See the art</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ THE BOOK ============ -->
+  <section class="book" id="book" aria-labelledby="book-title">
+    <div class="wrap grid">
+      <div class="cover">
+        <img src="images/cover.jpg" alt="Cover of The Dust Whisperers of Kepler 186F" onerror="this.remove()">
+        <div class="cover-art" aria-hidden="true">
+          <span class="t">The Dust Whisperers of Kepler 186F</span>
+          <span class="a">Emil Young</span>
+        </div>
+      </div>
+      <div>
+        <h2 id="book-title">The Dust Whisperers of Kepler 186F</h2>
+        <!-- EDIT: replace this with your real book description (two or three short paragraphs works well). -->
+        <p>Write a short description of the book here. Tell readers who the story follows and what is at stake, in the same voice as the book.</p>
+        <p class="note">Tip: end with a line that makes someone want to open page one.</p>
+        <div class="actions">
+          <a class="btn dark" href="https://www.amazon.com/Dust-Whisperers-Kepler-186f-Emil-Young-ebook/dp/B0GD5QLJVV" target="_blank" rel="noopener">Buy on Amazon</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ART ============ -->
+  <section class="art" id="art" aria-labelledby="art-title">
+    <div class="wrap">
+      <h2 id="art-title">Art</h2>
+      <p class="intro">3D worlds and designs, built in Blender. Select an image to see it larger.</p>
+      <div class="gallery">
+        <!-- EDIT: change the file names, alt text and captions. Add or remove <figure> blocks freely. -->
+        <figure class="wide">
+          <div class="frame p1" data-file="images/art-01.jpg"><img src="images/art-01.jpg" alt="Describe this artwork" loading="lazy" onerror="this.remove()"></div>
+          <figcaption>Artwork title</figcaption>
+        </figure>
+        <figure>
+          <div class="frame p2" data-file="images/art-02.jpg"><img src="images/art-02.jpg" alt="Describe this artwork" loading="lazy" onerror="this.remove()"></div>
+          <figcaption>Artwork title</figcaption>
+        </figure>
+        <figure>
+          <div class="frame p3" data-file="images/art-03.jpg"><img src="images/art-03.jpg" alt="Describe this artwork" loading="lazy" onerror="this.remove()"></div>
+          <figcaption>Artwork title</figcaption>
+        </figure>
+        <figure class="wide">
+          <div class="frame p4" data-file="images/art-04.jpg"><img src="images/art-04.jpg" alt="Describe this artwork" loading="lazy" onerror="this.remove()"></div>
+          <figcaption>Artwork title</figcaption>
+        </figure>
+        <figure class="half">
+          <div class="frame p5" data-file="images/art-05.jpg"><img src="images/art-05.jpg" alt="Describe this artwork" loading="lazy" onerror="this.remove()"></div>
+          <figcaption>Artwork title</figcaption>
+        </figure>
+        <figure class="half">
+          <div class="frame p6" data-file="images/art-06.jpg"><img src="images/art-06.jpg" alt="Describe this artwork" loading="lazy" onerror="this.remove()"></div>
+          <figcaption>Artwork title</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INTERACTIVE 3D (appears only when models/scene.glb exists) ============ -->
+  <section class="media" id="viewer" hidden aria-labelledby="viewer-title">
+    <div class="wrap">
+      <h2 id="viewer-title">Turn it around</h2>
+      <p class="intro">Drag to rotate and scroll or pinch to zoom.</p>
+      <model-viewer id="mv" src="models/scene.glb" alt="Interactive 3D model made in Blender" camera-controls touch-action="pan-y"
+                    auto-rotate auto-rotate-delay="3000" shadow-intensity="1" exposure="1"></model-viewer>
+    </div>
+  </section>
+
+  <!-- ============ ANIMATION (appears only when videos/underwater.mp4 exists) ============ -->
+  <section class="media" id="reel" hidden aria-labelledby="reel-title">
+    <div class="wrap">
+      <h2 id="reel-title">Animation</h2>
+      <p class="intro">A short piece rendered from Blender.</p>
+      <video id="vid" controls preload="metadata" playsinline src="videos/underwater.mp4"></video>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT + CONTACT ============ -->
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div class="wrap cols">
+      <div>
+        <h2 id="about-title">About</h2>
+        <!-- EDIT: this is a starting draft. Make it yours. -->
+        <p>I am an architect and engineer who designs in 3D, makes videos that explain new ideas, and writes books.</p>
+        <p>The art on this site is built in Blender. The stories come from the same place: imagining a world, then building it.</p>
+      </div>
+      <div id="contact">
+        <h2>Contact</h2>
+        <p>Questions about the book or my art? Write to me.</p>
+        <p><a class="mail" href="mailto:emil.young888@gmail.com">emil.young888@gmail.com</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">&copy; <span id="year">2026</span> Emil Young. All rights reserved.</div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged artwork">
+  <img id="lightbox-img" alt="">
+  <p id="lightbox-cap"></p>
+</dialog>
+
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  /* ---------- reveal the 3D and video sections only when their files load ---------- */
+  var mv = document.getElementById("mv");
+  mv.addEventListener("load", function () { document.getElementById("viewer").hidden = false; });
+  var vid = document.getElementById("vid");
+  vid.addEventListener("loadedmetadata", function () { document.getElementById("reel").hidden = false; });
+
+  /* ---------- lightbox ---------- */
+  var box = document.getElementById("lightbox");
+  document.querySelectorAll(".gallery figure").forEach(function (fig) {
+    fig.addEventListener("click", function () {
+      var img = fig.querySelector("img");
+      if (!img) return;                                   /* placeholder tile: nothing to enlarge */
+      document.getElementById("lightbox-img").src = img.src;
+      document.getElementById("lightbox-img").alt = img.alt;
+      document.getElementById("lightbox-cap").textContent = fig.querySelector("figcaption").textContent;
+      box.showModal();
+    });
+  });
+  box.addEventListener("click", function () { box.close(); });
+
+  /* ---------- drifting dust: the hero's one moving element; it parts around the cursor ---------- */
+  (function () {
+    var canvas = document.getElementById("dust"), hero = document.getElementById("hero");
+    var ctx = canvas.getContext("2d"), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var colors = ["232,211,185", "240,162,74", "201,139,132"];
+    var grains = [], w = 0, h = 0, pointer = { x: -999, y: -999 };
+
+    function resize() {
+      w = hero.clientWidth; h = hero.clientHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var count = Math.round(Math.min(220, Math.max(70, w / 7)));
+      grains = [];
+      for (var i = 0; i < count; i++) {
+        grains.push({
+          x: Math.random() * w, y: Math.random() * h,
+          r: 0.6 + Math.random() * 1.9, vx: 0.25 + Math.random() * 1.1,
+          phase: Math.random() * 6.28, a: 0.18 + Math.random() * 0.5,
+          c: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+    }
+    function draw(t) {
+      ctx.clearRect(0, 0, w, h);
+      for (var i = 0; i < grains.length; i++) {
+        var g = grains[i];
+        if (!reduce) {
+          g.x += g.vx; g.y += Math.sin(t * 0.0008 + g.phase) * 0.25;
+          var dx = g.x - pointer.x, dy = g.y - pointer.y, d = Math.sqrt(dx * dx + dy * dy);
+          if (d < 150 && d > 0.1) { var f = (150 - d) / 150; g.x += (dx / d) * f * 3; g.y += (dy / d) * f * 3; }
+          if (g.x > w + 10) { g.x = -10; g.y = Math.random() * h; }
+          if (g.y > h + 10) g.y = -10; else if (g.y < -10) g.y = h + 10;
+        }
+        ctx.beginPath(); ctx.fillStyle = "rgba(" + g.c + "," + g.a + ")";
+        ctx.arc(g.x, g.y, g.r, 0, 6.2832); ctx.fill();
+      }
+      if (!reduce) requestAnimationFrame(draw);
+    }
+    hero.addEventListener("pointermove", function (e) { var r = hero.getBoundingClientRect(); pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top; });
+    hero.addEventListener("pointerleave", function () { pointer.x = pointer.y = -999; });
+    window.addEventListener("resize", function () { resize(); if (reduce) draw(0); });
+    resize(); draw(0);
+  })();
+</script>
+</body>
+</html>
